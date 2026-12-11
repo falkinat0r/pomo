@@ -250,27 +250,27 @@ public sealed class MainViewModel : ViewModelBase
         var accent = (Brush)resources[snap.Phase == PomodoroPhase.Focus ? "AccentBrush" : "AccentBreakBrush"];
         var highlight = (Brush)resources[snap.Phase == PomodoroPhase.Focus ? "AccentSoftBrush" : "AccentBreakSoftBrush"];
 
-        Set(ref _timeText, FormatTime(snap.Remaining));
-        Set(ref _phaseLabel, snap.Phase switch
+        TimeText = FormatTime(snap.Remaining);
+        PhaseLabel = snap.Phase switch
         {
             PomodoroPhase.Focus => "Fokus",
             PomodoroPhase.ShortBreak => "Kurze Pause",
             PomodoroPhase.LongBreak => "Lange Pause",
             _ => "Fokus",
-        });
-        Set(ref _phaseAccent, accent);
-        Set(ref _segmentHighlight, highlight);
-        Set(ref _isFocusSelected, snap.Phase == PomodoroPhase.Focus);
-        Set(ref _isShortBreakSelected, snap.Phase == PomodoroPhase.ShortBreak);
-        Set(ref _isLongBreakSelected, snap.Phase == PomodoroPhase.LongBreak);
-        Set(ref _primaryButtonText, snap.State switch
+        };
+        PhaseAccent = accent;
+        SegmentHighlight = highlight;
+        IsFocusSelected = snap.Phase == PomodoroPhase.Focus;
+        IsShortBreakSelected = snap.Phase == PomodoroPhase.ShortBreak;
+        IsLongBreakSelected = snap.Phase == PomodoroPhase.LongBreak;
+        PrimaryButtonText = snap.State switch
         {
             TimerState.Running => "Pause",
             TimerState.Paused => "Fortsetzen",
             _ => "Start",
-        });
-        Set(ref _playPauseGlyph, snap.State == TimerState.Running ? "\uE769" : "\uE768");
-        Set(ref _todayText, _stats.TodayDisplay);
+        };
+        PlayPauseGlyph = snap.State == TimerState.Running ? "\uE769" : "\uE768";
+        TodayText = _stats.TodayDisplay;
 
         UpdateRingDash(snap.Remaining, snap.PhaseDuration);
         UpdateCycleDots(snap.FocusesInCycle, snap.FocusesBeforeLongBreak);
@@ -282,15 +282,17 @@ public sealed class MainViewModel : ViewModelBase
             ? Math.Clamp(remaining.TotalSeconds / duration.TotalSeconds, 0, 1)
             : 0;
 
-        double dash = RingCircumference * fraction;
-        double gap = RingCircumference - dash + 1;
+        // WPF misst Striche und Lücken in Vielfachen der Strichstärke.
+        double circumference = RingCircumference / RingStroke;
+        double dash = circumference * fraction;
+        double gap = circumference - dash + 1;
 
         if (RingDashArray.Count == 0)
         {
             RingDashArray.Add(dash);
             RingDashArray.Add(gap);
         }
-        else if (Math.Abs(RingDashArray[0] - dash) > 0.25)
+        else if (RingDashArray[0] != dash)
         {
             RingDashArray[0] = dash;
             RingDashArray[1] = gap;
@@ -321,7 +323,7 @@ public sealed class MainViewModel : ViewModelBase
         }
 
         if (changed)
-            Set(ref _cycleDots, dots.AsReadOnly());
+            CycleDots = dots.AsReadOnly();
     }
 
     private void RefreshTray()
