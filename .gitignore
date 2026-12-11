@@ -1,0 +1,14 @@
+# Binärdateien & Build-Artefakte
+bin/
+obj/
+release/
+*.user
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.swp
+
+# Temporäre Hilfsdateien
+*.tmp

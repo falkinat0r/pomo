@@ -1,0 +1,184 @@
+<Window x:Class="Pomodoro.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Pomodoro.App"
+        Title="Einstellungen"
+        Width="420" Height="640"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource BgPrimaryBrush}"
+        FontFamily="{DynamicResource SemiBoldFont}"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Einstellungen"
+                   FontSize="19"
+                   Foreground="{DynamicResource TextPrimaryBrush}"
+                   Margin="0,0,0,18"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <!-- Zeiten -->
+                <TextBlock Text="Zeiten"
+                           FontSize="13"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,0,0,8"/>
+
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="84"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Fokusdauer" FontSize="13.5"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               VerticalAlignment="Center"/>
+                    <TextBox Grid.Column="1"
+                             Style="{DynamicResource SettingTextBox}"
+                             Text="{Binding FocusMinutes, UpdateSourceTrigger=LostFocus}"
+                             HorizontalContentAlignment="Right"/>
+                </Grid>
+                <TextBlock Text="{Binding FocusRangeHint}" FontSize="11"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,0,0,10" HorizontalAlignment="Right"/>
+
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="84"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Kurze Pause" FontSize="13.5"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               VerticalAlignment="Center"/>
+                    <TextBox Grid.Column="1"
+                             Style="{DynamicResource SettingTextBox}"
+                             Text="{Binding ShortBreakMinutes, UpdateSourceTrigger=LostFocus}"
+                             HorizontalContentAlignment="Right"/>
+                </Grid>
+                <TextBlock Text="{Binding ShortBreakRangeHint}" FontSize="11"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,0,0,10" HorizontalAlignment="Right"/>
+
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="84"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Lange Pause" FontSize="13.5"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               VerticalAlignment="Center"/>
+                    <TextBox Grid.Column="1"
+                             Style="{DynamicResource SettingTextBox}"
+                             Text="{Binding LongBreakMinutes, UpdateSourceTrigger=LostFocus}"
+                             HorizontalContentAlignment="Right"/>
+                </Grid>
+                <TextBlock Text="{Binding LongBreakRangeHint}" FontSize="11"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,0,0,10" HorizontalAlignment="Right"/>
+
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="84"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Fokusphasen bis zur langen Pause" FontSize="13.5"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    <TextBox Grid.Column="1"
+                             Style="{DynamicResource SettingTextBox}"
+                             Text="{Binding FocusesBeforeLongBreak, UpdateSourceTrigger=LostFocus}"
+                             HorizontalContentAlignment="Right"/>
+                </Grid>
+                <TextBlock Text="{Binding CycleRangeHint}" FontSize="11"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,0,0,16" HorizontalAlignment="Right"/>
+
+                <Separator Background="{DynamicResource BorderBrush}" Margin="0,2,0,16"/>
+
+                <!-- Verhalten -->
+                <TextBlock Text="Verhalten"
+                           FontSize="13"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,0,0,8"/>
+
+                <CheckBox Style="{DynamicResource SettingCheckBox}" Margin="0,0,0,9"
+                          Content="Automatischer Start der nächsten Phase"
+                          IsChecked="{Binding AutoStartNextPhase}"/>
+                <CheckBox Style="{DynamicResource SettingCheckBox}" Margin="0,0,0,9"
+                          Content="Akustische Benachrichtigungen"
+                          IsChecked="{Binding SoundEnabled}"/>
+                <CheckBox Style="{DynamicResource SettingCheckBox}" Margin="0,0,0,9"
+                          Content="Desktop-Benachrichtigungen"
+                          IsChecked="{Binding DesktopNotificationsEnabled}"/>
+                <CheckBox Style="{DynamicResource SettingCheckBox}" Margin="0,0,0,9"
+                          Content="Immer im System-Tray starten"
+                          IsChecked="{Binding MinimizeToTray}"/>
+                <CheckBox Style="{DynamicResource SettingCheckBox}" Margin="0,0,0,16"
+                          Content="Fenster immer im Vordergrund"
+                          IsChecked="{Binding AlwaysOnTop}"/>
+
+                <Separator Background="{DynamicResource BorderBrush}" Margin="0,2,0,16"/>
+
+                <!-- Fenster / Design -->
+                <TextBlock Text="Fenster und Design"
+                           FontSize="13"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,0,0,8"/>
+
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="190"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Beim Schließen des Fensters" FontSize="13.5"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               VerticalAlignment="Center"/>
+                    <ComboBox Grid.Column="1"
+                              Style="{DynamicResource SettingComboBox}"
+                              ItemsSource="{x:Static local:CloseBehaviorValues.Values}"
+                              SelectedValuePath="Value"
+                              DisplayMemberPath="Display"
+                              SelectedValue="{Binding CloseBehavior}"/>
+                </Grid>
+
+                <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="190"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Design" FontSize="13.5"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               VerticalAlignment="Center"/>
+                    <ComboBox Grid.Column="1"
+                              Style="{DynamicResource SettingComboBox}"
+                              ItemsSource="{x:Static local:ThemeModeValues.Values}"
+                              SelectedValuePath="Value"
+                              DisplayMemberPath="Display"
+                              SelectedValue="{Binding Theme}"/>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Buttons -->
+        <Grid Grid.Row="2" Margin="0,18,0,0">
+            <Button Style="{DynamicResource GhostButton}"
+                    Content="Abbrechen"
+                    Command="{Binding CancelCommand}"
+                    HorizontalAlignment="Left"
+                    Padding="18,9"/>
+            <Button Style="{DynamicResource PrimaryButton}"
+                    Content="Speichern"
+                    Command="{Binding SaveCommand}"
+                    HorizontalAlignment="Right"
+                    Width="130" Height="44"/>
+        </Grid>
+    </Grid>
+</Window>

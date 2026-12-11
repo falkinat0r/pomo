@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.0",
+  "document": {
+    "title": "ADVANCED UNIBYTE Styleguide 2026",
+    "source_file": "Styleguidle_2026.pdf",
+    "language": "de",
+    "purpose": "Maschinenlesbare Marken- und Gestaltungsregeln fuer KI-Systeme",
+    "contact": "marketing@au.de"
+  },
+  "brand": {
+    "name": "ADVANCED UNIBYTE",
+    "claim": "GUT / ECHT / ANDERS"
+  },
+  "logo": {
+    "composition": [
+      "Bildmarke",
+      "Wortmarke"
+    ],
+    "symbol": {
+      "description": "Zwei farbige Flaechen bilden eine Ellipse im Seitenverhaeltnis 1:2. Der Negativraum bildet eine Ligatur aus A und U.",
+      "colors": [
+        "AU-Tuerkis",
+        "AU-Dunkelblau"
+      ],
+      "aspect_ratio": "1:2"
+    },
+    "wordmark": {
+      "text": "ADVANCED UNIBYTE",
+      "color": "Schwarz",
+      "black_percentage": 100
+    },
+    "clear_space": {
+      "rule": "Die Schutzzone rund um das Logo entspricht der Hoehe der Bildmarke.",
+      "reference_unit": "Bildmarkenhoehe",
+      "minimum": 1
+    },
+    "approved_variants": [
+      {
+        "id": "standard",
+        "name": "Logo Standard",
+        "usage": "Helle Hintergruende"
+      },
+      {
+        "id": "standard_darkmode",
+        "name": "Logo Standard Darkmode",
+        "usage": "Dunkle Hintergruende"
+      },
+      {
+        "id": "square",
+        "name": "Logo Quadrat",
+        "usage": "Quadratische oder kompakte Formate"
+      },
+      {
+        "id": "wide",
+        "name": "Logo Wide",
+        "usage": "Breite, flache Formate"
+      }
+    ],
+    "prohibited_modifications": [
+      "Relationen veraendern",
+      "Logo verzerren",
+      "Logo einfaerben oder visuell veraendern",
+      "Position von Bildmarke und Wortmarke tauschen",
+      "Verpixelte Darstellung verwenden"
+    ]
+  },
+  "colors": {
+    "primary": [
+      {
+        "name": "AU-Tuerkis",
+        "role": "Primaerfarbe",
+        "tone": "100%",
+        "cmyk": [
+          100,
+          0,
+          27,
+          1
+        ],
+        "rgb": [
+          0,
+          155,
+          184
+        ],
+        "hex": "#009bb8",
+        "pantone": "3135",
+        "foil": "Oracal 553 (Lagune)",
+        "ral_design": "210 50 45",
+        "ral_fallback": "RAL 5021 Wasserblau"
+      },
+      {
+        "name": "AU-Tuerkis 50%",
+        "role": "Primaerfarbe, helle Abstufung",
+        "tone": "50%",
+        "cmyk": [
+          50,
+          0,
+          14,
+          1
+        ],
+        "rgb": [
+          133,
+          205,
+          221
+        ],
+        "hex": "#85cddd"
+      },
+      {
+        "name": "AU-Dunkelblau",
+        "role": "Primaerfarbe",
+        "tone": "100%",
+        "cmyk": [
+          100,
+          40,
+          30,
+          70
+        ],
+        "rgb": [
+          0,
+          50,
+          67
+        ],
+        "hex": "#003243",
+        "pantone": "5463",
+        "foil": "Oracal 571 (Mystic Blue)",
+        "ral_design": "230 20 15",
+        "ral_fallback": "RAL 5008 Graublau"
+      },
+      {
+        "name": "AU-Dunkelblau 50%",
+        "role": "Primaerfarbe, helle Abstufung",
+        "tone": "50%",
+        "cmyk": [
+          50,
+          20,
+          15,
+          35
+        ],
+        "rgb": [
+          104,
+          134,
+          151
+        ],
+        "hex": "#688697"
+      },
+      {
+        "name": "AU-Pink",
+        "role": "Akzentfarbe",
+        "tone": "100%",
+        "cmyk": [
+          0,
+          100,
+          50,
+          0
+        ],
+        "rgb": [
+          229,
+          0,
+          81
+        ],
+        "hex": "#e50051",
+        "pantone": "Rubin Red",
+        "foil": "3M Scotch 100-454",
+        "ral_design": "10 40 53",
+        "ral_fallback": "RAL 3027 Himbeerrot"
+      },
+      {
+        "name": "AU-Pink 50%",
+        "role": "Akzentfarbe, helle Abstufung",
+        "tone": "50%",
+        "cmyk": [
+          0,
+          50,
+          25,
+          0
+        ],
+        "rgb": [
+          243,
+          156,
+          162
+        ],
+        "hex": "#f39ca2"
+      }
+    ],
+    "secondary": [
+      {
+        "name": "Gelb",
+        "cmyk": [
+          0,
+          0,
+          100,
+          10
+        ],
+        "rgb": [
+          242,
+          220,
+          0
+        ],
+        "hex": "#f2dc00"
+      },
+      {
+        "name": "Orange",
+        "cmyk": [
+          0,
+          60,
+          100,
+          0
+        ],
+        "rgb": [
+          239,
+          125,
+          0
+        ],
+        "hex": "#ef7d00"
+      },
+      {
+        "name": "Rot",
+        "cmyk": [
+          0,
+          100,
+          100,
+          15
+        ],
+        "rgb": [
+          201,
+          12,
+          15
+        ],
+        "hex": "#c90c0f"
+      },
+      {
+        "name": "Lila",
+        "cmyk": [
+          50,
+          100,
+          20,
+          0
+        ],
+        "rgb": [
+          150,
+          32,
+          113
+        ],
+        "hex": "#962071"
+      },
+      {
+        "name": "Gruen",
+        "cmyk": [
+          50,
+          0,
+          100,
+          0
+        ],
+        "rgb": [
+          149,
+          193,
+          31
+        ],
+        "hex": "#95c11f"
+      },
+      {
+        "name": "Blau",
+        "cmyk": [
+          100,
+          45,
+          0,
+          0
+        ],
+        "rgb": [
+          0,
+          111,
+          185
+        ],
+        "hex": "#006fb9"
+      }
+    ],
+    "neutral": [
+      {
+        "name": "Schwarz",
+        "role": "Wortmarke",
+        "rgb": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000"
+      }
+    ]
+  },
+  "typography": {
+    "corporate_font_family": "AU Facit",
+    "fonts": [
+      {
+        "name": "AU Facit Light",
+        "style": "normal",
+        "weight": 300
+      },
+      {
+        "name": "AU Facit Light Italic",
+        "style": "italic",
+        "weight": 300
+      },
+      {
+        "name": "AU Facit Semibold",
+        "style": "normal",
+        "weight": 600
+      }
+    ],
+    "availability": "Standardmaessig auf jedem AU-Laptop installiert",
+    "license_restriction": "Geschuetzt; darf nicht an Dritte weitergegeben werden"
+  },
+  "ai_usage_rules": {
+    "must": [
+      "Nur freigegebene Logo-Varianten verwenden",
+      "Originalproportionen des Logos beibehalten",
+      "Mindestschutzzone von einer Bildmarkenhoehe einhalten",
+      "Wortmarke auf hellem Hintergrund zu 100 Prozent schwarz darstellen",
+      "Farbwerte aus diesem Datensatz exakt verwenden",
+      "AU Facit als CI-Schrift priorisieren, sofern lizenziert und installiert"
+    ],
+    "must_not": [
+      "Logo neu zeichnen oder geometrisch interpretieren",
+      "Logo-Farben ersetzen",
+      "Logo strecken, stauchen, verzerren oder verpixeln",
+      "Bildmarke und Wortmarke vertauschen",
+      "AU-Facit-Schriftdateien an Dritte weitergeben"
+    ],
+    "validation_checks": [
+      {
+        "id": "logo_ratio",
+        "check": "Logo ist nicht verzerrt und behaelt seine Originalrelationen."
+      },
+      {
+        "id": "logo_clear_space",
+        "check": "Freiraum um das Logo ist mindestens eine Bildmarkenhoehe."
+      },
+      {
+        "id": "logo_colors",
+        "check": "Bildmarke verwendet AU-Tuerkis und AU-Dunkelblau; Wortmarke ist schwarz bzw. nutzt die freigegebene Darkmode-Variante."
+      },
+      {
+        "id": "color_exactness",
+        "check": "Digitale Farben stimmen mit den angegebenen Hex- oder RGB-Werten ueberein."
+      },
+      {
+        "id": "font_license",
+        "check": "AU Facit wird nur in zulaessigen internen Umgebungen genutzt."
+      }
+    ]
+  },
+  "extraction_notes": [
+    "Der Ausgangs-Styleguide umfasst eine Seite.",
+    "Nicht explizit definierte Einsatzregeln, Mindestgroessen, Dateiformate und Typografie-Hierarchien wurden nicht ergaenzt.",
+    "Die Schreibweise des PDF-Dateinamens wurde unveraendert als source_file uebernommen."
+  ]
+}
